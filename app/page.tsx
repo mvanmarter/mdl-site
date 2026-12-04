@@ -1,29 +1,30 @@
-import { Navbar } from "@/components/site/navbar";
-import { Hero } from "@/components/site/hero";
+import { Header } from "@/components/vector/header";
+import { Results } from "@/components/vector/results";
 import {
   About,
-  BrandStrip,
-  Education,
-  Experience,
+  Brands,
+  Contact,
   Expertise,
-  Impact,
+  Footer,
+  Hero,
+  Proof,
   Testimonials,
-} from "@/components/site/sections";
-import { Contact, Footer } from "@/components/site/contact";
+  Work,
+} from "@/components/vector/sections";
 
 export default function Home() {
   return (
-    <div className="flex min-h-full flex-col bg-[var(--background)] text-[var(--foreground)]">
-      <Navbar />
-      <main className="flex-1">
+    <div className="s">
+      <Header />
+      <main>
         <Hero />
-        <BrandStrip />
+        <Proof />
+        <Brands />
         <About />
         <Expertise />
-        <Impact />
-        <Experience />
+        <Results />
         <Testimonials />
-        <Education />
+        <Work />
         <Contact />
       </main>
       <Footer />
