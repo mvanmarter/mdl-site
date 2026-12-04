@@ -23,7 +23,7 @@ Open items for the Vector CMO site, collected from recent work. Check items off 
 ## Optional
 
 - [x] **Hide `/v1` from search engines.** Done: `app/v1/layout.tsx` sets `robots: { index: false, follow: false }`, so `/v1` carries a `noindex, nofollow` tag. Don't also add `Disallow: /v1` to `robots.txt`, or search engines can't see the tag. If `/v1` ever shows up in Google, use **Removals** in Search Console.
-- [ ] **Delete `app/favicon.ico`.** It's the default Next.js icon. The site now uses `public/brand/favicon.svg` and the old file is no longer linked, so this is only a tidy-up.
+- [x] **Delete `app/favicon.ico`.** Done: the default Next.js icon is gone. The site uses `public/brand/favicon.svg`, set in `app/layout.tsx`.
 
 ## Where things live
 
