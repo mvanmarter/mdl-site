@@ -47,7 +47,6 @@ section[id] { scroll-margin-top: 72px; }
 .header { position: sticky; top: 0; z-index: 10; background: rgba(255, 255, 255, 0.94); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border-bottom: 1px solid #ece6de; }
 .nav { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-top: 18px; padding-bottom: 18px; }
 .brand { display: flex; align-items: center; gap: 18px; text-decoration: none; }
-@media (min-width: 1380px) { .header .brand .vm { position: absolute; left: 36px; top: 50%; transform: translateY(-50%); } }
 .navlinks { display: flex; align-items: center; gap: 32px; font-size: 14px; font-weight: 500; color: #3a3530; }
 .navlinks a { text-decoration: none; }
 .navcta { padding: 11px 20px; border: 1px solid var(--ink); border-radius: 999px; background: var(--ink); color: #ffffff !important; }
