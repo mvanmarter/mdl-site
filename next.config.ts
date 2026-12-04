@@ -1,7 +1,7 @@
 import type { NextConfig } from "next";
 
 const isPages = process.env.GITHUB_PAGES === "true";
-const basePath = isPages ? "/mdl-site" : "";
+const basePath = "";
 
 const nextConfig: NextConfig = {
   // Partial Prerendering (used by these two) can't run in static export mode,
