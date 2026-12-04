@@ -1,22 +1,28 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, Montserrat } from "next/font/google";
+import { sharedOpenGraph, siteDescription, siteTitle, siteUrl } from "@/lib/site-metadata";
 import "./globals.css";
 
 const inter = Inter({ variable: "--font-inter", subsets: ["latin"], weight: ["400", "500", "600", "700"] });
 const montserrat = Montserrat({ variable: "--font-montserrat", subsets: ["latin"], weight: ["500", "600"] });
 
+const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+
 export const metadata: Metadata = {
-  title: "Melanie de Leon · Vector CMO — Fractional CMO, Product & Growth Executive",
-  description:
-    "Melanie de Leon helps founders and leadership teams translate emerging technology into revenue: positioning, go-to-market strategy and product-led growth. $0 to eight-figure revenue.",
-  openGraph: {
-    title: "Melanie de Leon · Vector CMO",
-    description: "Direction for what you build. Momentum for how it scales.",
-    type: "website",
+  // Absolute base for canonical / Open Graph URLs (the live custom domain).
+  metadataBase: new URL(siteUrl),
+  title: siteTitle,
+  description: siteDescription,
+  openGraph: sharedOpenGraph,
+  twitter: { card: "summary_large_image" },
+  // Brand icons live in public/brand. BASE_PATH is "/mdl-site" on GitHub Pages builds.
+  icons: {
+    icon: { url: `${BASE_PATH}/brand/favicon.svg`, type: "image/svg+xml" },
+    apple: { url: `${BASE_PATH}/brand/apple-touch-icon.png`, sizes: "180x180" },
   },
 };
 
-export const viewport: Viewport = { width: "device-width", initialScale: 1 };
+export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#FFFFFF" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

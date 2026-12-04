@@ -48,7 +48,7 @@ export function Hero() {
           </div>
         </div>
         <div className="photo">
-          <img src={asset(photos.hero.src)} alt={photos.hero.alt} />
+          <img src={asset(photos.hero.src)} alt={photos.hero.alt} width={1000} height={1250} fetchPriority="high" />
         </div>
       </div>
     </section>
@@ -84,7 +84,7 @@ export function Brands() {
           {logos.map((l) => (
             <li key={l.name}>
               {l.src ? (
-                <img src={asset(l.src)} alt={l.name} style={{ "--h": `${l.h}px` } as React.CSSProperties} />
+                <img src={asset(l.src)} alt={l.name} loading="lazy" decoding="async" style={{ "--h": `${l.h}px` } as React.CSSProperties} />
               ) : (
                 <span className="wordmark">{l.name}</span>
               )}
@@ -105,7 +105,7 @@ export function About() {
     <section id="about" className="bg-white">
       <div className="wrap sec about">
         <div className="photo">
-          <img src={asset(photos.about.src)} alt={photos.about.alt} />
+          <img src={asset(photos.about.src)} alt={photos.about.alt} width={1000} height={1275} loading="lazy" decoding="async" />
         </div>
         <div style={{ minWidth: 0 }}>
           <Eyebrow>About Melanie</Eyebrow>

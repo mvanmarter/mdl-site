@@ -1,47 +1,38 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
-import { contact, contactReasons } from "@/lib/vector-content";
+import { useForm, ValidationError } from "@formspree/react";
+import { contactReasons } from "@/lib/vector-content";
 
-// GitHub Pages is static, so there's no server to receive the form.
-// On Send we open the visitor's email app with the note pre-filled.
+// GitHub Pages is static, so submissions go to Formspree from the browser.
+const FORMSPREE_ID = "xljnrwwl";
+
 export function ContactForm() {
-  const [sent, setSent] = useState(false);
+  const [state, handleSubmit, reset] = useForm(FORMSPREE_ID);
 
-  function onSubmit(e: FormEvent<HTMLFormElement>) {
-    e.preventDefault();
-    const f = new FormData(e.currentTarget);
-    const get = (k: string) => String(f.get(k) ?? "").trim();
-    const name = get("name");
-    const subject = `Website inquiry${name ? ` from ${name}` : ""}`;
-    const body = [
-      `Name: ${name}`,
-      `Email: ${get("email")}`,
-      `Company: ${get("company")}`,
-      `What brings you here: ${get("why")}`,
-      "",
-      get("message"),
-    ].join("\n");
-    window.location.href = `mailto:${contact.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    setSent(true);
-  }
-
-  if (sent) {
+  if (state.succeeded) {
     return (
       <div className="sent" role="status">
-        <p>Thanks! Your email app should open with your note ready. Just hit send and I&apos;ll be in touch soon.</p>
-        <button type="button" className="again" onClick={() => setSent(false)}>
-          Back to the form
+        <p>Thanks! Your note is on its way. I&apos;ll be in touch soon.</p>
+        <button type="button" className="again" onClick={reset}>
+          Send another note
         </button>
       </div>
     );
   }
 
   return (
-    <form className="form" onSubmit={onSubmit}>
+    <form className="form" onSubmit={handleSubmit}>
+      {/* Formspree uses these for the notification email's subject and Reply-To. */}
+      <input type="hidden" name="_subject" value="Website inquiry (Vector CMO)" />
       <div className="row2">
-        <label className="f">Name<input name="name" type="text" autoComplete="name" required /></label>
-        <label className="f">Email<input name="email" type="email" autoComplete="email" required /></label>
+        <label className="f">
+          Name<input name="name" type="text" autoComplete="name" required />
+          <ValidationError field="name" errors={state.errors} className="ferr" />
+        </label>
+        <label className="f">
+          Email<input name="email" type="email" autoComplete="email" required />
+          <ValidationError field="email" errors={state.errors} className="ferr" />
+        </label>
       </div>
       <label className="f">Company<input name="company" type="text" autoComplete="organization" /></label>
       <fieldset style={{ margin: 0, padding: 0, border: 0 }}>
@@ -52,8 +43,15 @@ export function ContactForm() {
           ))}
         </div>
       </fieldset>
-      <label className="f">What are you working on?<textarea name="message" rows={5} /></label>
-      <button type="submit" className="btn" style={{ alignSelf: "flex-start" }}>Send</button>
+      <label className="f">
+        What are you working on?<textarea name="message" rows={5} />
+        <ValidationError field="message" errors={state.errors} className="ferr" />
+      </label>
+      {/* Form-level errors (network, spam check, form disabled, etc.) */}
+      <ValidationError errors={state.errors} className="ferr" />
+      <button type="submit" className="btn" style={{ alignSelf: "flex-start" }} disabled={state.submitting}>
+        {state.submitting ? "Sending…" : "Send"}
+      </button>
     </form>
   );
 }

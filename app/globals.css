@@ -43,6 +43,10 @@ section[id] { scroll-margin-top: 72px; }
 .btn-ghost:hover { background: var(--ink); color: #ffffff !important; }
 .link { font-weight: 500; font-size: 15px; text-decoration: none; border-bottom: 1px solid currentColor; padding: 4px 0; }
 
+/* skip link: hidden until focused with the keyboard */
+.skip { position: absolute; left: 16px; top: -100px; z-index: 20; padding: 10px 16px; border-radius: 999px; background: var(--ink); color: #ffffff; font-weight: 500; text-decoration: none; }
+.skip:focus { top: 12px; }
+
 /* header / nav */
 .header { position: sticky; top: 0; z-index: 10; background: rgba(255, 255, 255, 0.94); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border-bottom: 1px solid #ece6de; }
 .nav { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-top: 18px; padding-bottom: 18px; }
@@ -61,7 +65,7 @@ section[id] { scroll-margin-top: 72px; }
 .lead strong { font-weight: 600; color: var(--ink); }
 .ctas { margin-top: 44px; display: flex; flex-wrap: wrap; align-items: center; gap: 14px 28px; }
 .photo { position: relative; min-width: 0; }
-.photo img { width: 100%; aspect-ratio: 4/5; object-fit: cover; object-position: center top; border-radius: 2px; display: block; }
+.photo img { width: 100%; height: auto; aspect-ratio: 4/5; object-fit: cover; object-position: center top; border-radius: 2px; display: block; }
 
 /* proof */
 .proofband { border-top: 1px solid #ece6de; border-bottom: 1px solid #ece6de; }
@@ -160,6 +164,8 @@ section[id] { scroll-margin-top: 72px; }
 .chips input { accent-color: var(--orange); }
 .sent { background: #ffffff; border-top: 3px solid var(--orange); padding: 48px 40px; font-size: 20px; font-weight: 500; line-height: 1.5; }
 .sent p { margin: 0; }
+.ferr { display: block; margin: 6px 0 0; font-size: 14px; font-weight: 500; color: #b42318; }
+.btn:disabled { opacity: 0.6; cursor: progress; }
 .sent .again { margin-top: 20px; font-size: 15px; background: none; border: 0; padding: 0; color: var(--orange-text); cursor: pointer; font-family: inherit; text-decoration: underline; }
 
 /* footer */

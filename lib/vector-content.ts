@@ -11,7 +11,7 @@ export const contact = {
 };
 
 export const photos = {
-  hero: { src: "/images/photos/hero-headshot-4x5.jpg", alt: "Melanie de Leon" },
+  hero: { src: "/images/photos/hero-headshot-4x5.jpg", alt: "Melanie de Leon, fractional CMO" },
   about: { src: "/images/photos/about-half-body-mirrored.jpg", alt: "Melanie de Leon in a navy blazer" },
 };
 
