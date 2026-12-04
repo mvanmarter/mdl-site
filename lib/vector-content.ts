@@ -11,9 +11,8 @@ export const contact = {
 };
 
 export const photos = {
-  // TODO: swap in the hero and "navy blazer" photos from the design canvas.
-  hero: { src: "/images/headshot.png", alt: "Melanie de Leon" },
-  about: { src: "/images/headshot.png", alt: "Melanie de Leon in a navy blazer" },
+  hero: { src: "/images/photos/hero-headshot-4x5.jpg", alt: "Melanie de Leon" },
+  about: { src: "/images/photos/about-half-body-mirrored.jpg", alt: "Melanie de Leon in a navy blazer" },
 };
 
 export const navLinks = [
@@ -35,21 +34,21 @@ export const proof = [
 /**
  * Brand logos. `h` is the display height in px from the design.
  * Leave `src` empty to show the name as a text wordmark; drop a logo file in
- * public/brands/ and set `src` (e.g. "/brands/sony.svg") to use it.
+ * public/logos/ and set `src` (e.g. "/logos/sony.svg") to use it.
  */
 export const logos: { name: string; h: number; src?: string }[] = [
-  { name: "Kraft", h: 50, src: "/brands/kraft.svg" },
-  { name: "Warner Bros.", h: 60, src: "/brands/warner-bros.svg" },
-  { name: "ABC", h: 54 },
-  { name: "Sony", h: 26 },
-  { name: "CBS", h: 52, src: "/brands/cbs.svg" },
-  { name: "CNN", h: 40, src: "/brands/cnn.svg" },
-  { name: "Discovery", h: 48, src: "/brands/discovery.svg" },
-  { name: "Motorola", h: 54 },
-  { name: "Purina", h: 36 },
-  { name: "UL", h: 56 },
-  { name: "KPMG", h: 48 },
-  { name: "Kearney", h: 22 },
+  { name: "Kraft", h: 50, src: "/logos/kraft.svg" },
+  { name: "Warner Bros.", h: 60, src: "/logos/warnerbros.svg" },
+  { name: "ABC", h: 54, src: "/logos/abc.svg" },
+  { name: "Sony", h: 26, src: "/logos/sony.svg" },
+  { name: "CBS", h: 52, src: "/logos/cbs.svg" },
+  { name: "CNN", h: 40, src: "/logos/cnn.svg" },
+  { name: "Discovery", h: 48, src: "/logos/discovery.svg" },
+  { name: "Motorola", h: 54, src: "/logos/motorola.svg" },
+  { name: "Purina", h: 36, src: "/logos/purina.svg" },
+  { name: "UL", h: 56, src: "/logos/ul.svg" },
+  { name: "KPMG", h: 48, src: "/logos/kpmg.svg" },
+  { name: "Kearney", h: 22, src: "/logos/kearney.svg" },
 ];
 
 export const industries = [
