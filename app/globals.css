@@ -20,7 +20,7 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
-body { margin: 0; background: #ffffff; }
+body { margin: 0; background: #ffffff; font-family: var(--sans); }
 section[id] { scroll-margin-top: 72px; }
 
 .s { font-family: var(--sans); color: var(--ink); background: #ffffff; -webkit-font-smoothing: antialiased; }
