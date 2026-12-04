@@ -20,8 +20,10 @@ export const viewport: Viewport = { width: "device-width", initialScale: 1 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
-      <body className={`${inter.variable} ${montserrat.variable}`}>{children}</body>
+    // Font variables go on <html> so the :root tokens in globals.css (--sans,
+    // --display) can resolve them; set on <body> they'd be out of scope.
+    <html lang="en" className={`${inter.variable} ${montserrat.variable}`}>
+      <body>{children}</body>
     </html>
   );
 }
