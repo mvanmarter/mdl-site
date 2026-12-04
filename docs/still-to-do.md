@@ -22,7 +22,7 @@ Open items for the Vector CMO site, collected from recent work. Check items off 
 
 ## Optional
 
-- [ ] **Hide `/v1` from search engines.** The old site is kept at `/v1`. It has no canonical link or structured data, but it can still be indexed next to the new page. Adding `robots: { index: false }` to its metadata would stop that.
+- [x] **Hide `/v1` from search engines.** Done: `app/v1/layout.tsx` sets `robots: { index: false, follow: false }`, so `/v1` carries a `noindex, nofollow` tag. Don't also add `Disallow: /v1` to `robots.txt`, or search engines can't see the tag. If `/v1` ever shows up in Google, use **Removals** in Search Console.
 - [ ] **Delete `app/favicon.ico`.** It's the default Next.js icon. The site now uses `public/brand/favicon.svg` and the old file is no longer linked, so this is only a tidy-up.
 
 ## Where things live
@@ -35,4 +35,4 @@ Open items for the Vector CMO site, collected from recent work. Check items off 
 | Favicon and Apple touch icon | `public/brand/` |
 | `robots.txt`, `sitemap.xml` | `public/` |
 | Contact form (Formspree) | `components/vector/contact-form.tsx` |
-| Old site (kept for reference) | `app/v1/`, `components/v1/`, `lib/v1/` |
+| Old site (kept for reference, noindex) | `app/v1/`, `components/v1/`, `lib/v1/` |
