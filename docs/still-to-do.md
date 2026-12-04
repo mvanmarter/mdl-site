@@ -12,7 +12,7 @@ Open items for the Vector CMO site, collected from recent work. Check items off 
   - your spam or junk folder (and quarantine, if you use Outlook 365)
   - Formspree **Account → Linked emails**: verify the address if it shows **PENDING**
 - [ ] **Restrict the Formspree form to your domain** in its settings, so others can't post to the endpoint. If you test from `localhost` afterwards, submissions may be refused.
-- [ ] **Upgrade Next.js.** The build warns that Next.js 16.4.0 has a known security vulnerability.
+- [x] **Upgrade Next.js.** Done: upgraded from 16.4.0 to 16.4.6 (`next` and `eslint-config-next`), which fixes every Next.js advisory `npm audit` reported. 16.5.0 is the newest stable release, if you want the next minor version later.
 
 ## After launch (from `docs/vector-cmo-seo-update.md`)
 
