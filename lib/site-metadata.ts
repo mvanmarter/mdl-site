@@ -6,14 +6,25 @@ export const siteDescription =
   "Melanie de Leon is a fractional CMO and product and growth executive who helps founders and leadership teams turn emerging technology into revenue.";
 
 export const sharedOpenGraph = {
-  type: "website",
+  type: "website" as const,
   title: siteTitle,
   description: siteDescription,
   siteName: "Vector CMO",
   locale: "en_US",
-  // TODO: add a 1200x630 share image as app/opengraph-image.jpg; Next.js
-  // will then emit og:image automatically.
-} as const;
+  images: [
+    {
+      url: `${siteUrl}/brand/og-image.jpg`,
+      width: 1200,
+      height: 630,
+      alt: "Melanie de Leon, Fractional CMO | Vector CMO",
+    },
+  ],
+};
+
+export const sharedTwitter = {
+  card: "summary_large_image" as const,
+  images: [`${siteUrl}/brand/og-image.jpg`],
+};
 
 // schema.org structured data for the home page (rendered as JSON-LD).
 // URLs are absolute on the production domain, as search engines expect.

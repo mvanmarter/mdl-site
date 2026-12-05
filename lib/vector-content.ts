@@ -63,7 +63,7 @@ export const industries = [
 ];
 
 export const about = [
-  "Most marketers inherit what they're asked to sell. I've spent my career on both sides: helping decide what a team ships, then building the engine that makes it grow. The gap between the two is where momentum usually stalls, and it's where I do my best work.",
+  "Most marketers inherit what they're asked to sell. I've spent my career on both sides: helping steer what a team ships, then building the engine that makes it grow. The gap between the two is where momentum usually stalls, and it's where I do my best work.",
   "I launched interactive TV and early streaming experiences for ABC, CNN and Warner Bros. As a client partner, I worked with Fortune 500 brands on digital products, including the first paid mobile app by a major CPG brand. I led product strategy and UX for a newly acquired practice marketing module on a B2B healthcare SaaS platform. Then, as Platphorm's founding marketing lead reporting to the CEO, I helped shape the roadmap and built the engine that took a two-sided marketplace from $0 to eight-figure annual revenue.",
   "PULL:The through-line across it all: shaping how breakthrough products are positioned, experienced and adopted.",
   "I've assembled and coached teams from the ground up across product marketing, creative, content, lifecycle and analytics, and I care as much about how a team operates as what it delivers. I work closely with Product, Engineering, Sales and Operations to turn complex ideas into a clear, compelling story, and I stay hands-on.",
@@ -107,7 +107,7 @@ export const cases: CaseStudy[] = [
     why: "Meal inspiration, shopping help and simpler household decisions are the same problems today's AI-powered commerce platforms are working on.",
   },
   {
-    title: "Kareo: onboarding that lifted adoption",
+    title: "Kareo: onboarding that increased adoption",
     metric: "20% lift in activation and premium-feature adoption",
     challenge: "After Kareo acquired DoctorBase, its new practice marketing module had to be introduced to customers and integrated into the Kareo platform. New features only pay off when customers find them and see the value quickly.",
     approach: "I led product strategy and UX design for the module, starting with the people who would use it. Customer interviews and usability tests showed where users stalled before reaching value, so I redesigned onboarding, the customer journey and bundled upsell paths around those moments. I also helped unify the information architecture, messaging, sales enablement and workflows across the two products.",

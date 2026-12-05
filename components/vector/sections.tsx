@@ -1,6 +1,8 @@
 /* eslint-disable @next/next/no-img-element -- static export; plain <img> keeps the design's sizing */
 import { Brand } from "./logo";
 import { ContactForm } from "./contact-form";
+import { ExpertiseIcon } from "./expertise-icon";
+import { LineMotif } from "./line-motif";
 import {
   about,
   asset,
@@ -32,7 +34,8 @@ const Arrow = () => (
 
 export function Hero() {
   return (
-    <section id="top" className="bg-light">
+    <section id="top" className="bg-light has-motif">
+      <LineMotif className="motif-hero" />
       <div className="wrap hero">
         <div style={{ minWidth: 0 }}>
           <Eyebrow style={{ marginBottom: 32 }}>Fractional CMO · Product &amp; Growth Executive</Eyebrow>
@@ -127,9 +130,10 @@ export function About() {
 
 export function Expertise() {
   return (
-    <section id="expertise" className="bg-warm">
+    <section id="expertise" className="bg-warm has-motif">
       <div className="wrap sec">
-        <div className="head">
+        <div className="head head-motif">
+          <div className="mclip" aria-hidden="true"><LineMotif className="motif-exp" /></div>
           <Eyebrow>Expertise</Eyebrow>
           <h2 className="h2">Turning insight into growth</h2>
           <p className="intro">Full-funnel ownership, from positioning to revenue.</p>
@@ -137,7 +141,7 @@ export function Expertise() {
         <div className="exp">
           {expertise.map((x, i) => (
             <div className="xi" key={x.title}>
-              <span className="xn">{String(i + 1).padStart(2, "0")}</span>
+              <ExpertiseIcon index={i} />
               <div>
                 <h3>{x.title}</h3>
                 <p>{x.body}</p>
@@ -227,7 +231,8 @@ export function Work() {
 
 export function Contact() {
   return (
-    <section id="contact" className="bg-warm">
+    <section id="contact" className="bg-warm has-motif">
+      <LineMotif className="motif-contact" />
       <div className="wrap sec contact">
         <div style={{ minWidth: 0 }}>
           <Eyebrow>Contact</Eyebrow>

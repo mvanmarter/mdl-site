@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, Montserrat } from "next/font/google";
-import { sharedOpenGraph, siteDescription, siteTitle, siteUrl } from "@/lib/site-metadata";
+import { sharedOpenGraph, sharedTwitter, siteDescription, siteTitle, siteUrl } from "@/lib/site-metadata";
 import "./globals.css";
 
 const inter = Inter({ variable: "--font-inter", subsets: ["latin"], weight: ["400", "500", "600", "700"] });
@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   title: siteTitle,
   description: siteDescription,
   openGraph: sharedOpenGraph,
-  twitter: { card: "summary_large_image" },
+  twitter: sharedTwitter,
   // Brand icons live in public/brand. BASE_PATH is "/mdl-site" on GitHub Pages builds.
   icons: {
     icon: { url: `${BASE_PATH}/brand/favicon.svg`, type: "image/svg+xml" },
@@ -29,7 +29,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     // Font variables go on <html> so the :root tokens in globals.css (--sans,
     // --display) can resolve them; set on <body> they'd be out of scope.
     <html lang="en" className={`${inter.variable} ${montserrat.variable}`}>
-      <body>{children}</body>
+      {/* suppressHydrationWarning: browser extensions (e.g. ColorZilla's
+          cz-shortcut-listen) add attributes to <body> before React hydrates. */}
+      <body suppressHydrationWarning>{children}</body>
     </html>
   );
 }
