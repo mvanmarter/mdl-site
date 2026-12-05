@@ -114,7 +114,8 @@ section[id] { scroll-margin-top: 72px; }
 .motif { position: absolute; z-index: 0; pointer-events: none; height: auto; opacity: 0.22; }
 .motif-hero { width: 900px; right: -150px; top: -20px; }
 .motif-exp { width: 560px; right: -150px; top: -6px; }
-.motif-contact { width: 560px; left: -150px; bottom: -30px; }
+/* left edge tracks the window up to ~1534px wide, then stays pinned relative to the centered content */
+.motif-contact { width: 560px; left: max(-150px, calc(50% - 917px)); bottom: -30px; }
 /* Expertise: clip from the section top to the first divider, then fade */
 .head-motif { position: relative; }
 .mclip {
