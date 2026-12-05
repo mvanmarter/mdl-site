@@ -1,57 +1,90 @@
-# Melanie de Leon — One-Page Executive Site
+# Vector CMO: Melanie de Leon's one-page site
 
-A responsive one-page marketing site for **Melanie de Leon, VP Marketing & Product Development**, targeting **VP Marketing / VP Product** roles. Content is adapted from her LinkedIn PDF export (`docs/Profile.pdf`) plus the public LinkedIn teaser and two public recommendations.
+A one-page marketing site for **Melanie de Leon, fractional CMO**, under her consultancy brand **Vector CMO** ("Turning insight into growth").
 
-Live page sections: sticky nav → hero (contact CTAs + metric cards) → brand strip → About → Expertise → Selected Impact → Experience timeline → Testimonials → Education/Honors → Contact → footer.
+- **Live site:** https://vectorcmo.com
+- **Repo:** https://github.com/mvanmarter/mdl-site
+- **Hosting:** GitHub Pages, deployed by GitHub Actions on every push to `main`
+- **Domain:** `vectorcmo.com`, registered with Squarespace Domains
+- **Contact form:** Formspree
 
-## How it was built
+Page order: skip link → sticky header → Hero → Proof (metrics) → Brands (logo strip) → About → Expertise → Results (case studies) → Testimonials → Work with me → Contact → Footer.
 
-### Tech stack (exact)
+The original v1 site (navy/teal executive design) is kept at `/v1` for reference and is hidden from search engines.
 
-| Layer             | Choice                                                                                                                           | Version (per `package.json`)                         |
-| ----------------- | -------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------- |
-| Framework         | Next.js App Router (file-system routing, React Server Components, static prerender)                                              | `16.4.0`                                             |
-| UI library        | React                                                                                                                            | `19.3.0` / `react-dom 19.3.0`                        |
-| Language          | TypeScript                                                                                                                       | `^5`                                                 |
-| Styling           | Tailwind CSS v4 (CSS-first config via `@import "tailwindcss"` + `@theme inline` in `app/globals.css`) + `@tailwindcss/turbopack` | `^4`                                                 |
-| Component pattern | shadcn/ui-style: `class-variance-authority` variants + `clsx` + `tailwind-merge` via `lib/utils.ts` `cn()`                       | `cva ^0.7.1`, `clsx ^2.1.1`, `tailwind-merge ^3.7.0` |
-| Icons             | `lucide-react` for UI icons; custom inline-SVG `LinkedInIcon` (lucide `1.55.0` removed brand icons)                              | `^1.55.0`                                            |
-| Fonts             | `next/font/google`: Inter (body `--font-sans`) + Fraunces (headings `--font-display`, `.font-display` class)                     | built into Next                                      |
-| Images            | `next/image` for the headshot (`/headshot.jpg` with monogram fallback)                                                           | built into Next                                      |
-| Lint              | ESLint + `eslint-config-next` (React Compiler rules enforced)                                                                    | `eslint ^9`                                          |
+## Tech stack
 
-Node/npm used for this build: Node `v24.21.0`, npm `11.19.0`. Any Node 20+ should work.
+| Layer      | Choice                                                                                      | Version (`package.json`)  |
+| ---------- | ------------------------------------------------------------------------------------------- | ------------------------- |
+| Framework  | Next.js App Router, static export (`output: "export"`) for GitHub Pages                     | `16.4.6`                  |
+| UI         | React                                                                                       | `19.3.0`                  |
+| Language   | TypeScript                                                                                  | `^5`                      |
+| Styling    | Plain CSS in `app/globals.css` (Vector CMO design tokens in `:root`)                        | —                         |
+| Fonts      | `next/font/google`: Inter (body, `--font-inter`) + Montserrat (headings, `--font-montserrat`) | built into Next           |
+| Forms      | `@formspree/react` (`useForm`, `ValidationError`)                                           | `^3.0.0`                  |
+| Lint       | ESLint + `eslint-config-next`                                                               | `eslint ^9`, `16.4.6`     |
 
-### File map
+The `/v1` page still uses Tailwind CSS v4, `class-variance-authority`, `clsx`, `tailwind-merge` and `lucide-react`. Those dependencies stay for it.
 
-- `app/layout.tsx` — root layout, metadata/SEO + OpenGraph, font variables, `<html data-theme="executive">` default.
-- `app/page.tsx` — composes all sections (server component).
-- `app/globals.css` — **all theme tokens in one place**: `--background, --foreground, --brand, --brand-ink, --accent, --accent-soft, --surface, --line` plus four `data-theme` presets (`executive`, `warm`, `modern`, `mono`). Components only use `var(--…)` so one edit rebrands the site.
-- `lib/site-content.ts` — **all copy in one file**: `site` (name, email `deleon.melanie@gmail.com`, phone `310-736-5993`, LinkedIn URL), `stats`, `brands`, `expertise`, `impact`, `experience`, `testimonials`, `education`, `skills`.
-- `lib/utils.ts` — `cn()` helper.
-- `components/ui/button.tsx` — `Button` with `cva` variants (`default`, `accent`, `outline`, `ghost`; `sm/default/lg`).
-- `components/ui/primitives.tsx` — `Badge`, `Card`, `SectionHeading`, `LinkedInIcon` (inline SVG path).
-- `components/site/navbar.tsx` — client component: sticky header, mobile menu (`Menu`/`X` icons), anchor links, theme switcher, mailto CTA.
-- `components/site/hero.tsx` — client component: headline, tagline, email/LinkedIn/phone CTAs, 4 stat cards, `Headshot()` with `next/image` + monogram fallback (LinkedIn blocks photo hotlinking).
-- `components/site/sections.tsx` — server components: `BrandStrip`, `About`, `Expertise`, `Impact`, `Experience`, `Testimonials`, `Education`.
-- `components/site/contact.tsx` — `Contact` (mailto/tel/LinkedIn) + `Footer`.
-- `components/site/theme-switcher.tsx` — client component: persists to `localStorage` (`mdl-theme`), applies `data-theme` on `<html>`.
-- `THEMING.md` — quick guide to switching colors/fonts.
-- `public/` — static assets. **Add `public/headshot.jpg`** (4:5 portrait, ~1200px wide) to replace the placeholder; no code change needed.
+Node: any Node 20+ works locally. The deploy workflow uses Node 22.
 
-### Rendering behavior
+## File map
 
-- All sections prerender as static content (`○ (Static)` in `next build`). Verified: `npm run build` + `npm run lint` clean, production `next start` returns `200`.
-- Only `navbar`, `hero` (photo fallback state), and `theme-switcher` are client components (`"use client"`); everything else is a server component.
-- One known framework constraint handled: `new Date().getFullYear()` in the footer breaks Next 16 prerendering, so the year is a static `2026` in `contact.tsx`.
-- Accessibility/responsive: semantic landmarks, aria labels on nav/menu/theme group, mobile-first Tailwind (`sm:`/`md:` breakpoints), sticky nav with `scroll-mt-20` anchors.
+### Main site (Vector CMO)
+
+| What                                                       | File                                                   |
+| ---------------------------------------------------------- | ------------------------------------------------------ |
+| **All page copy** (proof stats, logos, about, expertise, case studies, testimonials, work options, contact reasons) | `lib/vector-content.ts`  |
+| Title, description, Open Graph/Twitter values, JSON-LD     | `lib/site-metadata.ts`                                 |
+| Site-wide metadata, fonts, icons, theme color              | `app/layout.tsx`                                       |
+| Home page: section order, canonical, robots, JSON-LD output, skip link | `app/page.tsx`                             |
+| All styles and color tokens (`--ink`, `--orange`, `--warm`, …) | `app/globals.css`                                  |
+| Sections (Hero, Proof, Brands, About, Expertise, Testimonials, Work, Contact, Footer) | `components/vector/sections.tsx` |
+| Results: collapsible case studies (all start collapsed)    | `components/vector/results.tsx`                        |
+| Sticky header and nav                                      | `components/vector/header.tsx`                         |
+| Vector CMO logo                                            | `components/vector/logo.tsx`                           |
+| Brand line motif (orange and charcoal diagonals in Hero, Expertise, Contact) | `components/vector/line-motif.tsx`   |
+| Expertise icons                                            | `components/vector/expertise-icon.tsx`                 |
+| Contact form (Formspree)                                   | `components/vector/contact-form.tsx`                   |
+| Photos                                                     | `public/images/photos/`                                |
+| Client logos                                               | `public/logos/`                                        |
+| Brand assets: favicon, Apple touch icon, share image, lockups | `public/brand/`                                     |
+| `favicon.ico`, `robots.txt`, `sitemap.xml`                 | `public/`                                              |
+
+To edit text, change `lib/vector-content.ts`. Components only handle layout. Use the `asset()` helper from that file for any path under `public/`, so images follow `NEXT_PUBLIC_BASE_PATH`.
+
+### Old site and design references
+
+| What                                                        | Where                                           |
+| ----------------------------------------------------------- | ----------------------------------------------- |
+| Original v1 site, served at `/v1` (`noindex, nofollow`)     | `app/v1/`, `components/v1/`, `lib/v1/`          |
+| v1 theming notes                                            | `THEMING.md`                                    |
+| 36 early design explorations (3 sets of 12), linked from the v1 footer | `public/design/designs1–3.html` and subfolders |
+| Design inspiration sites                                    | `reference/`, `docs/design-examples.md`         |
+| Approved December 2026 design and copy updates              | `design/2026-12-04/vector-cmo-site-updates-all.md` |
+| Open to-do items                                            | `docs/still-to-do.md`                           |
+
+## Recent updates (December 2026)
+
+- **Redesign:** the home page was rebuilt from the Vector CMO high-fidelity design. The old site moved to `/v1`.
+- **Fonts:** Inter and Montserrat load on `<html>`, so the `:root` tokens in `globals.css` can use them.
+- **Design updates (Dec 4):** brand line motif in the Hero, Expertise and Contact sections; new Expertise icons; about 15% tighter section spacing; two copy edits ("steer" in About, "increased" in the third case title).
+- **Results:** every case study now starts collapsed. Each opens with "Read the story +".
+- **Accessibility:** a skip link to `#main`, and clearer focus styles for keyboard (Tab) navigation.
+- **SEO and sharing:** title, description, canonical URL, Open Graph and Twitter tags, a 1200×630 share image (`public/brand/og-image.jpg`), schema.org JSON-LD (Person, ProfessionalService, WebSite), `robots.txt` and `sitemap.xml`. All absolute URLs use `https://vectorcmo.com` (`siteUrl` in `lib/site-metadata.ts`).
+- **Icons:** `public/brand/favicon.svg`, `public/brand/apple-touch-icon.png` and `public/favicon.ico` (for crawlers and older browsers). The default Next.js favicon was removed.
+- **Kept out of search:** `/v1` has a `noindex, nofollow` robots tag, and all 36 design pages carry `<meta name="robots" content="noindex, nofollow">`. The v1 footer's links to them use `rel="nofollow noopener"`. Don't add `Disallow` rules for these to `robots.txt`, or crawlers can't see the noindex tag.
+- **Contact form:** now sends through Formspree (see below).
+- **Next.js:** upgraded from 16.4.0 to 16.4.6, which fixes the Next.js advisories `npm audit` reported.
+- **Custom domain:** `basePath` changed from `/mdl-site` to `""` so the site serves from the root of vectorcmo.com.
 
 ## Run locally
 
 Prerequisites: Node 20+ and npm.
 
 ```bash
-cd /Users/marcvanmarter/Dev/MDL/mdl-site
+git clone https://github.com/mvanmarter/mdl-site.git
+cd mdl-site
 npm install
 npm run dev      # http://localhost:3000
 ```
@@ -59,54 +92,110 @@ npm run dev      # http://localhost:3000
 Other commands:
 
 ```bash
-npm run build    # production build (also runs TypeScript + static prerender)
-npm run start    # serve the production build (default port 3000; e.g. npm run start -- -p 3107)
+npm run build    # production build
+npm run start    # serve the production build (e.g. npm run start -- -p 3107)
 npm run lint     # eslint
 ```
 
-Edit content: `lib/site-content.ts`. Change colors/fonts: see `THEMING.md` (tokens in `app/globals.css`, fonts in `app/layout.tsx`, default theme via `<html data-theme=…>`).
+To build exactly what GitHub Pages serves (static files in `out/`):
 
-## Where to host (free / low-cost)
+```bash
+GITHUB_PAGES=true npm run build      # bash
+$env:GITHUB_PAGES="true"; npm run build   # PowerShell
+```
 
-This is a static-feeling one-page site, so hosting is cheap. Cheapest path first:
+## Hosting: GitHub Pages
 
-### 1. Vercel — recommended (free)
+The site is hosted on GitHub Pages from https://github.com/mvanmarter/mdl-site.
 
-Built by the Next.js team; zero-config for this repo. Free tier includes SSL, previews, and custom domains (domain purchase ~$10–15/yr separate).
+### How deploys work
 
-1. Push this folder to GitHub.
-2. Go to `vercel.com` → New Project → import the repo → Deploy.
-3. Optional: add a custom domain in project settings.
-   Cost: **$0** for personal/low-traffic use. Paid plans only needed for teams/bandwidth scale.
+`.github/workflows/deploy.yml` runs on every push to `main`, and can also be run by hand (**Actions → Deploy to GitHub Pages → Run workflow**). It:
 
-### 2. Netlify (free)
+1. Checks out the repo and sets up Node 22 with the npm cache.
+2. Runs `npm ci`, then `npm run build` with `GITHUB_PAGES=true`.
+3. Uploads `./out` as the Pages artifact and deploys it with `actions/deploy-pages`.
 
-Good alternative with form handling if you later add a contact form. Drag-and-drop or Git import; set build command `npm run build` and publish directory `.next` via the Next.js plugin (or use static export, below). Free tier: 100 GB bandwidth/mo.
-Cost: **$0** to start.
+In the repo's **Settings → Pages**, the source is **GitHub Actions**. No `CNAME` file is needed with an Actions deploy, because the custom domain is set in the Pages settings.
 
-### 3. Cloudflare Pages (free, generous)
+### Build settings (`next.config.ts`)
 
-Very generous free bandwidth + fast global CDN. Git import, framework preset “Next.js”. Free tier covers this site easily.
-Cost: **$0** + optional $10/yr domain.
+`GITHUB_PAGES=true` switches the build into static-export mode:
 
-### 4. GitHub Pages (free, with a caveat)
+- `output: "export"` writes static HTML to `./out`.
+- `images: { unoptimized: true }`, because Pages can't run Next's image optimizer.
+- `cacheComponents` and `partialPrefetching` are turned off, because Partial Prerendering can't run in static export mode.
+- `basePath` is set from one constant and exposed as `NEXT_PUBLIC_BASE_PATH`. The favicon links, photos, logos and design links all read it.
 
-Only serves **static** files, so you must switch Next to static export first:
+Local runs don't set `GITHUB_PAGES`, so they use the normal Next.js server build.
 
-- Add `output: "export"` to `next.config.ts`, run `npm run build`, publish the `out/` folder.
-- Trade-off: you lose `next/image` optimization (set `images: { unoptimized: true }`) — fine for one page.
-  Cost: **$0**.
+### `basePath` and the custom domain
 
-### 5. AWS Amplify / S3+CloudFront (~$0–5/mo)
+| Where the site is served                     | `basePath` in `next.config.ts` |
+| -------------------------------------------- | ------------------------------ |
+| `https://vectorcmo.com/` (current)           | `""`                           |
+| `https://mvanmarter.github.io/mdl-site/`     | `"/mdl-site"`                  |
 
-Amplify Git import is the easy AWS path (free tier 12 mo). Pure S3+CloudFront is cheapest long-term but more setup. Only worth it if you already live in AWS.
+These must match the Pages settings. With the custom domain set, the site needs `""`. Without it, the site lives at `mvanmarter.github.io/mdl-site/` and needs `"/mdl-site"`; otherwise the page loads without CSS, JavaScript or images. To fall back to the github.io address, remove vectorcmo.com from **Settings → Pages → Custom domain** and set `basePath` back to `"/mdl-site"`.
 
-### 6. Render / Fly.io / Railway (~$0–7/mo)
+## Domain: vectorcmo.com (Squarespace Domains)
 
-Runs `npm run build && npm run start` as a small Node service. Simple, but overkill vs. the free static hosts above. Use only if you need server features later.
+- **Registrar:** Squarespace Domains II LLC ([domains.squarespace.com](https://domains.squarespace.com/))
+- **Manage DNS:** https://account.squarespace.com/domains/managed/vectorcmo.com/website (**Domains → vectorcmo.com → DNS**)
 
-**Suggestion:** start on **Vercel free** (best Next.js fit). Buy/attach a custom domain (e.g. `melaniedeleon.com`) via Vercel, Cloudflare Registrar, or Namecheap (~$10–15/yr) for an executive job search. If you outgrow free bandwidth, Cloudflare Pages is the cheapest next step.
+### Pointing the domain at GitHub Pages
 
-### 7. Test
+Do these in order. GitHub warns that setting DNS before adding the domain in GitHub could let someone else host a site on it.
 
-Adding test text to force GitHub Pages deployment
+1. **Add the domain in GitHub:** repo **Settings → Pages → Custom domain**, enter `vectorcmo.com`, **Save**.
+2. **Update DNS in Squarespace:** remove the "Squarespace Defaults" records that point to the "Coming Soon" page (leave any MX/TXT email records), then add these custom records:
+
+   | Host | Type  | Data                    |
+   | ---- | ----- | ----------------------- |
+   | @    | A     | 185.199.108.153         |
+   | @    | A     | 185.199.109.153         |
+   | @    | A     | 185.199.110.153         |
+   | @    | A     | 185.199.111.153         |
+   | @    | AAAA  | 2606:50c0:8000::153     |
+   | @    | AAAA  | 2606:50c0:8001::153     |
+   | @    | AAAA  | 2606:50c0:8002::153     |
+   | @    | AAAA  | 2606:50c0:8003::153     |
+   | www  | CNAME | mvanmarter.github.io    |
+
+   The AAAA records are optional but recommended. The `www` CNAME uses the GitHub username only, with no repo name. With both apex and `www` in place, GitHub redirects between them. Don't add a wildcard (`*`) record.
+3. **Push the `basePath` change** (`""`) to `main` so Actions redeploys.
+4. **Enforce HTTPS:** once **Settings → Pages** shows a green "DNS check successful", tick **Enforce HTTPS**. DNS usually updates in minutes but can take up to 24 hours, and so can the HTTPS option.
+
+Check the records with `dig vectorcmo.com +short`. It should list the four `185.199.x.153` addresses.
+
+**Optional:** verify the domain under your GitHub profile's **Settings → Pages → Add a domain**. GitHub gives a TXT record to add in Squarespace, which locks the domain to your account.
+
+Full notes: `docs/github-pages-config.md` and `docs/domain-name-info.md`. Source: [Managing a custom domain for your GitHub Pages site](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site).
+
+## Contact form: Formspree
+
+GitHub Pages only serves static files, so the contact form posts straight from the browser to [Formspree](https://formspree.io/).
+
+- **Endpoint:** `https://formspree.io/f/xljnrwwl`
+- **Form ID:** `xljnrwwl`, set as `FORMSPREE_ID` in `components/vector/contact-form.tsx`
+- **Library:** `@formspree/react` handles submit state, field errors and the success message ("Thanks! Your note is on its way…", with a "Send another note" button).
+- **Fields:** `name` and `email` (required), `company`, `why` (radio chips from `contactReasons` in `lib/vector-content.ts`) and `message`. A hidden `_subject` field sets the notification email's subject to "Website inquiry (Vector CMO)", and Formspree uses `email` as the Reply-To.
+
+Submissions arrive in Melanie's inbox and in the Formspree dashboard. If one goes missing, check:
+
+- the form's submissions in the Formspree dashboard
+- the spam or junk folder (and quarantine, in Outlook 365)
+- Formspree **Account → Linked emails**: verify the address if it shows **PENDING**
+
+Recommended: restrict the form to the vectorcmo.com domain in its Formspree settings, so others can't post to the endpoint. After that, tests from `localhost` may be refused.
+
+## Open items
+
+See `docs/still-to-do.md` and Part 6 of `design/2026-12-04/vector-cmo-site-updates-all.md`. The main ones:
+
+- Confirm `http://`, `www.` and `http://www.` all redirect to `https://vectorcmo.com/`, with **Enforce HTTPS** on.
+- Add vectorcmo.com to [Google Search Console](https://search.google.com/search-console) as a Domain property (TXT record in Squarespace DNS), then submit `https://vectorcmo.com/sitemap.xml`.
+- Check the JSON-LD with the [Rich Results Test](https://search.google.com/test/rich-results), and refresh link previews at linkedin.com/post-inspector.
+- Restrict the Formspree form to the domain.
+- If melaniedeleon.com is registered, 301-redirect it to `https://vectorcmo.com/`.
+- Update `<lastmod>` in `public/sitemap.xml` when the page changes.
