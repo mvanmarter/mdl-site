@@ -55,6 +55,7 @@ export function Footer() {
           <a
             href={`${process.env.NEXT_PUBLIC_BASE_PATH}/design/designs1.html`}
             target="_blank"
+            rel="nofollow noopener"
           >
             Designs 1
           </a>
@@ -62,6 +63,7 @@ export function Footer() {
           <a
             href={`${process.env.NEXT_PUBLIC_BASE_PATH}/design/designs2.html`}
             target="_blank"
+            rel="nofollow noopener"
           >
             Designs 2
           </a>
@@ -69,6 +71,7 @@ export function Footer() {
           <a
             href={`${process.env.NEXT_PUBLIC_BASE_PATH}/design/designs3.html`}
             target="_blank"
+            rel="nofollow noopener"
           >
             Designs 3
           </a>
