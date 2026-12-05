@@ -4,7 +4,7 @@ import { useState } from "react";
 import { cases } from "@/lib/vector-content";
 
 export function Results() {
-  const [open, setOpen] = useState(0);
+  const [open, setOpen] = useState(-1);
 
   return (
     <section id="results" className="bg-white">
