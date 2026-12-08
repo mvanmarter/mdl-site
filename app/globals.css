@@ -21,7 +21,8 @@
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 body { margin: 0; background: #ffffff; font-family: var(--sans); }
-section[id] { scroll-margin-top: 72px; }
+section[id], #full-time { scroll-margin-top: 72px; }
+.only-narrow { display: none; }
 
 .s { font-family: var(--sans); color: var(--ink); background: #ffffff; -webkit-font-smoothing: antialiased; }
 .s a { color: inherit; }
@@ -219,6 +220,8 @@ section[id] { scroll-margin-top: 72px; }
   .proof > div + div { border-left: 0; }
   .proof > div:first-child { grid-column: 1 / -1; padding-left: 0; }
   .exp, .tgrid, .wgrid { grid-template-columns: minmax(0, 1fr); }
+  .only-wide { display: none; }
+  .only-narrow { display: inline; }
   .xi:nth-last-child(2) { padding-bottom: 28px; }
   .inds { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .logos { grid-template-columns: repeat(4, minmax(0, 1fr)); }

@@ -47,7 +47,10 @@ export function Hero() {
           </p>
           <div className="ctas">
             <a href="#work" className="btn">Work with Vector CMO</a>
-            <a href="#work" className="link">Explore full-time leadership →</a>
+            {/* Desktop: both cards share a row, so land on the section heading.
+                Mobile: cards stack, so jump straight to the full-time card. */}
+            <a href="#work" className="link only-wide">Explore full-time leadership →</a>
+            <a href="#full-time" className="link only-narrow">Explore full-time leadership →</a>
           </div>
         </div>
         <div className="photo">
@@ -206,7 +209,7 @@ export function Work() {
             </div>
             <a href="#contact" className="btn">Let&apos;s scope it</a>
           </div>
-          <div className="wc alt">
+          <div id="full-time" className="wc alt">
             <p className="wk">Full-time leadership</p>
             <h3>Hiring for the long term?</h3>
             <p>
