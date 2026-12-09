@@ -12,17 +12,6 @@ Page order: skip link → sticky header → Hero → Proof (metrics) → Brands 
 
 The original v1 site (navy/teal executive design) is kept at `/v1` for reference and is hidden from search engines.
 
-## Site status: temporarily offline ("Coming soon")
-
-As of December 9, 2026, the home page shows a temporary "Coming soon…" page for a day or two. While it is up:
-
-- `app/page.tsx` renders the placeholder (styles at the end of `app/globals.css`, under `.soon`). It carries `noindex, nofollow`, and no JSON-LD.
-- `public/sitemap.xml` lists no URLs.
-- All section components and copy (`components/vector/`, `lib/vector-content.ts`) are unchanged, just unused.
-- `/v1` and the design pages are still served (they were already `noindex`).
-
-**To bring the full site back:** restore `app/page.tsx` and `public/sitemap.xml` from commit `efa1891` (`git checkout efa1891 -- app/page.tsx public/sitemap.xml`), set the sitemap's `<lastmod>` to the relaunch date, remove the `.soon` styles and this section, and push. Then in Google Search Console, use **URL Inspection → Request indexing** on `https://vectorcmo.com/` and resubmit the sitemap.
-
 ## Tech stack
 
 | Layer      | Choice                                                                                      | Version (`package.json`)  |

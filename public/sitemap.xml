@@ -1,5 +1,4 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Temporarily empty: the site is showing a "Coming soon" page (noindex).
-     Restore <url><loc>https://vectorcmo.com/</loc><lastmod>…</lastmod></url> when the full site returns. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://vectorcmo.com/</loc><lastmod>2026-12-09</lastmod></url>
 </urlset>

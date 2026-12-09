@@ -1,27 +1,47 @@
 import type { Metadata } from "next";
-import { sharedOpenGraph, sharedTwitter } from "@/lib/site-metadata";
+import { Header } from "@/components/vector/header";
+import { homeJsonLd, sharedOpenGraph } from "@/lib/site-metadata";
+import { Results } from "@/components/vector/results";
+import {
+  About,
+  Brands,
+  Contact,
+  Expertise,
+  Footer,
+  Hero,
+  Proof,
+  Testimonials,
+  Work,
+} from "@/components/vector/sections";
 
-// TEMPORARY "Coming soon" page while the site is offline (December 2026).
-// To bring the full site back, restore this file, public/sitemap.xml and the
-// README note from commit efa1891 (see README "Site status").
-
-const title = "Vector CMO | Coming soon";
-const description = "Vector CMO, the fractional CMO practice of Melanie de Leon. The site is being updated and will be back soon.";
-
+// Canonical + og:url only for the home page, so /v1 isn't marked as a copy of it.
 export const metadata: Metadata = {
-  title,
-  description,
   alternates: { canonical: "/" },
-  openGraph: { ...sharedOpenGraph, url: "/", title, description },
-  twitter: { ...sharedTwitter, title, description },
-  // Keep the placeholder out of search results while the site is down.
-  robots: { index: false, follow: false },
+  openGraph: { ...sharedOpenGraph, url: "/" },
+  robots: { index: true, follow: true },
 };
 
 export default function Home() {
   return (
-    <main className="soon">
-      <h1 className="soon-title">Coming soon…</h1>
-    </main>
+    <div className="s">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(homeJsonLd).replace(/</g, "\\u003c") }}
+      />
+      <a className="skip" href="#main">Skip to content</a>
+      <Header />
+      <main id="main">
+        <Hero />
+        <Proof />
+        <Brands />
+        <About />
+        <Expertise />
+        <Results />
+        <Testimonials />
+        <Work />
+        <Contact />
+      </main>
+      <Footer />
+    </div>
   );
 }
